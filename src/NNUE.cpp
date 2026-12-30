@@ -9,11 +9,11 @@
 //   26 king buckets × 64 squares × 5 non-king piece types × 2 colors = 16,640 features
 //
 // Layers:
-//   L1: 16,640 features → 256 accumulators (NNUE_SIZE x 2)
-//   L2: 256 → 48 (NNUE_HIDDEN_SIZE)
-//   L3: 48 → 1 (eval)
+//   L1: 16,640 features → 512 accumulators (NNUE_SIZE x 2)
+//   L2: 512 → 16 (NNUE_HIDDEN_SIZE)
+//   L3: 16 → 1 (eval)
 //   Bypass: 16,640 features → 1 (eval)
-//   Drawishness: 256 → 1 signed draw residual (post-training)
+//   Drawishness: 512 → 1 signed draw residual (post-training)
 //
 // Accumulators are updated incrementally when pieces move (basically the point of NNUE).
 // AVX2 instrinsics are used for fast vectorized layer computation.

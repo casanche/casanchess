@@ -2,8 +2,8 @@
 
 #include "Constants.h"
 
-constexpr int NNUE_SIZE = 128;
-constexpr int NNUE_HIDDEN_SIZE = 48;
+constexpr int NNUE_SIZE = 256;
+constexpr int NNUE_HIDDEN_SIZE = 16;
 constexpr int NNUE_FEATURES = 26*64*5*2; //kingBuckets * square * pieceType * color
 
 namespace NNUEConstants {

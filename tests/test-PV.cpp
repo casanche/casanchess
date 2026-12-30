@@ -192,8 +192,8 @@ TEST_F(PVTest, Stopped_NextDepth) {
 // Fail-high in the root + new move
 // Bestmove changes and ponder is empty
 TEST_F(PVTest, Stopped_FailHigh_NewMove) {
-    board.SetFen("3r2k1/7p/p7/3r1R2/PQ2K1P1/3p2PP/1P2b3/8 b - - 1 35");
-    const SearchOutput completed = RunSearch(UCI_Limits::FixDepth(4));
+    board.SetFen("rnbqk2r/1p2bppp/5n2/p1Pp4/8/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 1 15");
+    const SearchOutput completed = RunSearch(UCI_Limits::FixDepth(6));
 
     int failHighNodes = 0;
     std::string failHighMove;
