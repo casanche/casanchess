@@ -20,7 +20,7 @@ namespace NNUEConstants {
    };
    // Quantization scale factors to convert weights to integers
    constexpr int QUANT_FACTOR_L1 = 256; // W1, B1
-   constexpr int QUANT_FACTOR_W = 64; // W2, W3
+   constexpr int QUANT_FACTOR_W = 256; // W2, W3
    constexpr int QUANT_FACTOR_B = QUANT_FACTOR_L1 * QUANT_FACTOR_W; // B2, B3
 }
 
