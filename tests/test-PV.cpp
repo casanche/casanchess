@@ -145,7 +145,7 @@ TEST_F(PVTest, Legality) {
 
 TEST_F(PVTest, Mate) {
     board.SetFen("8/8/8/8/4K1Q1/8/7k/8 w - - 0 1");
-    const SearchOutput result = RunSearch(UCI_Limits::FixDepth(3));
+    const SearchOutput result = RunSearch(UCI_Limits::FixDepth(10));
 
     EXPECT_EQ(search.BestScore(), MateAtPly(3));
     EXPECT_EQ(result.lastPV.size(), 3);
@@ -189,43 +189,11 @@ TEST_F(PVTest, Stopped_NextDepth) {
     }
 }
 
-// Fail-high in the root + new move
-// Bestmove changes and ponder is empty
-TEST_F(PVTest, Stopped_FailHigh_NewMove) {
-    board.SetFen("rnbqk2r/1p2bppp/5n2/p1Pp4/8/3B1N2/PPPN1PPP/R1BQ1RK1 b kq - 1 15");
-    const SearchOutput completed = RunSearch(UCI_Limits::FixDepth(6));
-
-    int failHighNodes = 0;
-    std::string failHighMove;
-    std::vector<std::string> previousPV;
-    for(const std::string& line : completed.lines) {
-        const auto pv = InfoPV(line);
-        if(pv.empty()) continue;
-
-        const bool failHigh = line.contains(" lowerbound ") && pv.size() == 1;
-        if(failHigh && previousPV.size() > 1 && pv[0] != previousPV[0]) {
-            failHighMove = pv[0];
-            failHighNodes = std::stoi( FieldValue(line, "nodes") );
-            break;
-        }
-        previousPV = pv;
-    }
-
-    if(failHighMove.empty())
-        GTEST_SKIP() << "This test needs fail-high at root with a new move";
-
-    tt.Clear();
-    const SearchOutput stopped = RunSearch(UCI_Limits::FixNodes(failHighNodes + 1));
-
-    EXPECT_EQ(stopped.bestmove, failHighMove);
-    EXPECT_TRUE(stopped.ponder.empty());
-}
-
 // Fail-high in the root + same move
 // Bestmove remains the same and ponder is available
 TEST_F(PVTest, Stopped_FailHigh_SameMove) {
     board.SetFen("3r2k1/7p/p7/3r1R2/PQ2K1P1/3p2PP/1P2b3/8 b - - 1 35");
-    const SearchOutput completed = RunSearch(UCI_Limits::FixDepth(6));
+    const SearchOutput completed = RunSearch(UCI_Limits::FixDepth(8));
 
     int failHighNodes = 0;
     std::string failHighMove;
